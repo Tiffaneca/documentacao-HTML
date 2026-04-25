@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="Nome do Aluno" />
+  <title>Portal de Inventário de TI</title>
+</head>
+<body id="topo">
+
+  <header>
+    <h1>Portal de Inventário e Documentação de TI</h1>
+    <p>Responsável: Nome do Aluno | Turma: INF-2025</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#inventario">Inventário</a></li>
+      <li><a href="#rede">Endereçamento IP</a></li>
+      <li><a href="#logs">Logs e Código</a></li>
+      <li><a href="#monitoramento">Monitoramento</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#midia">Topologia</a></li>
+      <li><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank">MDN Docs</a></li>
+      <li><a href="https://www.w3.org/standards/" target="_blank">W3C</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- A: FORMULÁRIO DE ATIVOS -->
+    <section id="inventario">
+      <h2>Cadastro de Ativos de TI</h2>
+      <article>
+        <form action="#" method="post">
+
+          <fieldset>
+            <legend>Identificação Técnica</legend>
+            <div>
+              <label for="hostname">Nome do Host:</label>
+              <input type="text" id="hostname" name="hostname" placeholder="SRV-WEB-01" required />
+            </div>
+            <div>
+              <label for="ip">Endereço IP:</label>
+              <input type="text" id="ip" name="ip"
+                pattern="^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$"
+                placeholder="192.168.1.10" title="IPv4 válido" required />
+            </div>
+            <div>
+              <label for="ram">RAM (GB):</label>
+              <input type="number" id="ram" name="ram" min="1" max="4096" placeholder="16" required />
+            </div>
+            <div>
+              <label for="fabricante">Fabricante:</label>
+              <input type="text" id="fabricante" name="fabricante" list="lista-fab" placeholder="Digite ou selecione..." />
+              <datalist id="lista-fab">
+                <option value="Dell"></option>
+                <option value="HP"></option>
+                <option value="Cisco"></option>
+                <option value="Lenovo"></option>
+              </datalist>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Sistema Operacional e Setor</legend>
+            <div>
+              <label for="so">Sistema Operacional:</label>
+              <select id="so" name="so">
+                <optgroup label="Grupo Windows">
+                  <option value="win10">Windows 10 Pro</option>
+                  <option value="winsrv2022">Windows Server 2022</option>
+                </optgroup>
+                <optgroup label="Grupo Linux">
+                  <option value="ubuntu22">Ubuntu Server 22.04 LTS</option>
+                  <option value="debian12">Debian 12</option>
+                </optgroup>
+              </select>
+            </div>
+            <div>
+              <label for="setor">Setor:</label>
+              <input type="text" id="setor" name="setor" placeholder="ex: TI, RH, Financeiro" />
+            </div>
+          </fieldset>
+
+          <button type="submit">Registrar</button>
+          <button type="reset">Limpar</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- B: TABELA DE ENDEREÇAMENTO -->
+    <section id="rede">
+      <h2>Tabela de Endereçamento <abbr title="Internet Protocol">IP</abbr></h2>
+      <article>
+        <table border="1">
+          <caption>Planejamento de Rede por <abbr title="Virtual Local Area Network">VLAN</abbr></caption>
+          <thead>
+            <tr>
+              <th rowspan="2">Setor</th>
+              <th rowspan="2">VLAN</th>
+              <th colspan="2">Configuração</th>
+              <th rowspan="2">Hosts</th>
+            </tr>
+            <tr>
+              <th>Rede</th>
+              <th>Gateway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2">Administração</td>
+              <td>10</td>
+              <td>192.168.10.0/24</td>
+              <td>192.168.10.1</td>
+              <td>254</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>192.168.11.0/25</td>
+              <td>192.168.11.1</td>
+              <td>126</td>
+            </tr>
+            <tr>
+              <td>TI</td>
+              <td>20</td>
+              <td>192.168.20.0/24</td>
+              <td>192.168.20.1</td>
+              <td>254</td>
+            </tr>
+            <tr>
+              <td>Servidores</td>
+              <td>30</td>
+              <td>10.0.30.0/27</td>
+              <td>10.0.30.1</td>
+              <td><mark>30 — Crítico</mark></td>
+            </tr>
+            <tr>
+              <td>Financeiro</td>
+              <td>50</td>
+              <td>192.168.50.0/26</td>
+              <td>192.168.50.1</td>
+              <td><mark>62 — Restrito</mark></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th colspan="4">Total de Hosts</th>
+              <td>726</td>
+            </tr>
+          </tfoot>
+        </table>
+      </article>
+    </section>
+
+    <!-- C: CÓDIGO E LOGS -->
+    <section id="logs">
+      <h2>Documentação de Código e Logs</h2>
+
+      <article>
+        <h3>Script de Ping em C</h3>
+        <pre><code>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    char ip[16];
+    printf("IP do host: ");
+    scanf("%15s", ip);
+    char cmd[64];
+    snprintf(cmd, sizeof(cmd), "ping -c 4 %s", ip);
+    system(cmd) == 0
+        ? printf("[OK] %s acessivel\n", ip)
+        : printf("[ERRO] %s inacessivel\n", ip);
+    return 0;
+}
+        </code></pre>
+      </article>
+
+      <article>
+        <h3>Comandos Úteis</h3>
+        <p>Verificar interfaces: <kbd>ip addr show</kbd></p>
+        <p>Renovar <abbr title="Dynamic Host Configuration Protocol">DHCP</abbr>: <kbd>dhclient -r &amp;&amp; dhclient</kbd></p>
+        <p>Status do <abbr title="Domain Name System">DNS</abbr>: <kbd>nslookup google.com</kbd></p>
+
+        <h3>Log de Erro Simulado</h3>
+        <samp>
+          [ERRO] 2025-06-15 08:32 — Host 192.168.20.45 inacessivel<br />
+          [CRIT] Timeout SSH apos 30s — host marcado OFFLINE
+        </samp>
+      </article>
+    </section>
+
+    <!-- D: MONITORAMENTO -->
+    <section id="monitoramento">
+      <h2>Monitoramento de Recursos</h2>
+      <article>
+        <p><strong><abbr title="Central Processing Unit">CPU</abbr>:</strong> 72%</p>
+        <meter value="72" min="0" max="100" low="60" high="85" optimum="30">72%</meter>
+
+        <p><strong><abbr title="Random Access Memory">RAM</abbr>:</strong> 11,5 GB / 16 GB</p>
+        <meter value="11.5" min="0" max="16" low="10" high="14" optimum="4">11.5 GB</meter>
+
+        <p><strong>Backup em progresso:</strong></p>
+        <progress value="63" max="100">63%</progress>
+
+        <p><mark>ALERTA: IP suspeito 203.0.113.42 bloqueado pelo Firewall.</mark></p>
+      </article>
+    </section>
+
+    <!-- E: FAQ -->
+    <section id="faq">
+      <h2>FAQ — Solução de Problemas</h2>
+      <article>
+        <details>
+          <summary>Sem acesso à internet, mas rede local funciona.</summary>
+          <ol>
+            <li>Verifique o gateway: <kbd>ip route show</kbd></li>
+            <li>Teste o <abbr title="Domain Name System">DNS</abbr>: <kbd>nslookup google.com 8.8.8.8</kbd></li>
+            <li>Reinicie a rede: <kbd>sudo systemctl restart NetworkManager</kbd></li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Servidor DHCP não distribui endereços.</summary>
+          <ol>
+            <li>Verifique o serviço: <kbd>sudo systemctl status isc-dhcp-server</kbd></li>
+            <li>Revise o arquivo <code>/etc/dhcp/dhcpd.conf</code></li>
+            <li>Reinicie: <kbd>sudo systemctl restart isc-dhcp-server</kbd></li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Não consigo acessar via SSH.</summary>
+          <ol>
+            <li>Status do serviço: <kbd>sudo systemctl status ssh</kbd></li>
+            <li>Verifique o <abbr title="Firewall">FW</abbr>: <kbd>sudo ufw status</kbd></li>
+            <li>Consulte os logs: <kbd>sudo tail -30 /var/log/auth.log</kbd></li>
+          </ol>
+        </details>
+      </article>
+    </section>
+
+    <!-- F: TOPOLOGIA -->
+    <section id="midia">
+      <h2>Topologia de Rede</h2>
+      <article>
+        <figure>
+          <img src="imagem.jpg" alt="Diagrama de rede com roteador central, switches e estações de trabalho segmentados por VLAN" width="500"/>
+          <figcaption>Figura 1 — Topologia lógica com segmentação por <abbr title="Virtual Local Area Network">VLAN</abbr>.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+  </main>
+
+  <aside>
+    <h2>Status Rápido</h2>
+    <ul>
+      <li><abbr title="Domain Name System">DNS</abbr> — Online</li>
+      <li><abbr title="Dynamic Host Configuration Protocol">DHCP</abbr> — Online</li>
+      <li>Backup — <mark>Falha</mark></li>
+      <li><abbr title="Virtual Private Network">VPN</abbr> — Online</li>
+    </ul>
+    <p><mark>Certificado SSL expira em 7 dias!</mark></p>
+  </aside>
+
+  <footer>
+    <p>&copy; <time datetime="2025">2025</time> Portal de TI — Nome do Aluno — Turma INF-2025</p>
+    <p>Atualizado em: <time datetime="2025-06-15">15 de junho de 2025</time></p>
+    <p><a href="#topo">↑ Voltar ao topo</a></p>
+  </footer>
+
+</body>
+</html>
